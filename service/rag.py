@@ -53,9 +53,9 @@ BASE_VETORES = [
     {"fonte": "sinistro_documentos.md", "texto": sinistro_documentos, "vetor": [0.6, 0.4]}
 ]
 
-def search_by_vector(vetor_pergunta: list[float], indice: list[dict], limiar: float = 0.3) -> list[dict]:
+def search_by_vector(vetor_pergunta: list[float], documentos_indexados: list[dict], limiar: float = 0.3) -> list[dict]:
   resultados = []
-  for item in indice:
+  for item in documentos_indexados:
     score = cosine(vetor_pergunta, item["vetor"])
     if score >= limiar:
       resultados.append(
@@ -74,6 +74,4 @@ def search(pergunta: str, limiar: float = 0.3) -> list[dict]:
 
 if __name__ == "__main__":
   print(search("Como funciona a cobertura do seguro?", limiar=0.2))
-
-print(cosine([1, 0], [0.6, 0.4]))
-# print(search("Como funciona a cobertura do seguro?", limiar=0.2))
+  # print(cosine([1, 0], [0.6, 0.4]))
