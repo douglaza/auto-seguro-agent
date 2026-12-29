@@ -1,0 +1,1 @@
+A franquia é a participação do segurado no prejuízo de sinistro com dano parcial. Em perda total, não há cobrança de franquia. O valor da franquia consta na apólice e varia conforme o perfil contratado.

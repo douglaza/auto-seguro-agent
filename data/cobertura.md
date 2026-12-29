@@ -1,0 +1,1 @@
+A cobertura compreensiva inclui colisão, incêndio, roubo e furto do veículo segurado. Danos a terceiros têm limite contratado à parte. Acessórios só estão cobertos se declarados na apólice.

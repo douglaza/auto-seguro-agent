@@ -1,0 +1,1 @@
+ Para abrir um sinistro de colisão, são necessários: boletim de ocorrência quando houver vítima ou terceiro envolvido, documento do veículo, CNH do condutor e fotos dos danos. O prazo de análise começa após o envio completo da documentação.

@@ -1,0 +1,1 @@
+A assistência 24h inclui guincho até o limite de quilometragem contratado, socorro mecânico e chaveiro. Carro reserva depende da cobertura contratada e do prazo previsto na apólice.
