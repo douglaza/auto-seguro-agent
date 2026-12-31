@@ -1,7 +1,6 @@
 import requests
 
 from service.rag import search
-# from rag import search
 
 OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 MODELO_GERACAO = "llama3.2"

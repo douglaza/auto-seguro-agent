@@ -51,7 +51,15 @@ python -m pytest
 
 ## Uso
 
-Da raiz do projeto, importe `search` para pesquisar nos documentos:
+Execute os módulos a partir da raiz do projeto, sempre pelo nome completo do módulo:
+
+```bash
+python3 -m service.resposta
+```
+
+Esse comando consulta o Ollama em `http://localhost:11434` usando o modelo `llama3.2`.
+
+Para usar a função de busca em outro código:
 
 ```python
 from service.rag import search
@@ -62,6 +70,10 @@ for resultado in resultados:
 ```
 
 Cada resultado contém a fonte, o texto do documento e a pontuação de similaridade. O parâmetro `limiar` define a pontuação mínima para incluir um resultado.
+
+## Depuração no VS Code
+
+Abra a raiz do projeto como workspace e selecione a configuração **Python: service.resposta** na aba Executar e Depurar. O debugger executa `service.resposta` como módulo e usa a raiz do workspace como diretório de trabalho, conforme configurado em `.vscode/launch.json`.
 
 ## Gerar embeddings com Ollama
 

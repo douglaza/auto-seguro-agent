@@ -2,7 +2,6 @@ from math import sqrt
 from pathlib import Path
 
 from service.embeddings import embed_documento, embed_pergunta
-# from embeddings import embed_documento, embed_pergunta
 
 LIMIAR_PADRAO = 0.67
 
