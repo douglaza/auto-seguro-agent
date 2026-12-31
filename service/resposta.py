@@ -1,3 +1,5 @@
+"""Produz respostas a partir das evidências recuperadas pelo módulo service.rag."""
+
 import requests
 
 from service.rag import search
@@ -27,6 +29,7 @@ def _chamar_llm(prompt: str) -> str:
 
 
 def responder(pergunta: str) -> dict:
+    """Responde com base nas evidências; sem evidências, não chama o LLM."""
     evidencias = search(pergunta)
     if not evidencias:
         return {"resposta": RESPOSTA_SEM_EVIDENCIA, "fontes": []}

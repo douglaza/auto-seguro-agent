@@ -1,3 +1,9 @@
+"""Gera embeddings pela API local do Ollama usando o modelo nomic-embed-text.
+
+Usa ``search_document`` para textos indexados e ``search_query`` para perguntas,
+distinguindo as tarefas conforme esperado pelo modelo.
+"""
+
 from pathlib import Path
 
 import requests
@@ -11,15 +17,11 @@ franquia = (DATA_DIR / "franquia.md").read_text(encoding="utf-8")
 
 
 def _gerar_embedding(texto_com_prefixo: str) -> list[float]:
-    # POST para OLLAMA_URL com {"model": MODELO_EMBEDDINGS, "input": texto_com_prefixo}
-    # timeout=30, raise_for_status()
-    # devolver resposta.json()["embeddings"][0]
     embedding_request = {
         "model": MODELO_EMBEDDINGS,
         "input": texto_com_prefixo
     }
     response = requests.post(OLLAMA_URL, json=embedding_request, timeout=30)
-    # print(response.status_code, response.text)
     response.raise_for_status()
     return response.json()["embeddings"][0]
 
@@ -32,6 +34,6 @@ def embed_pergunta(pergunta: str) -> list[float]:
     return _gerar_embedding(f"search_query: {pergunta}")
 
 
-if __name__ == "__main__":
-    vetor = embed_documento(franquia)
-    print(len(vetor), vetor[:5])
+# if __name__ == "__main__":
+#     vetor = embed_documento(franquia)
+#     print(len(vetor), vetor[:5])

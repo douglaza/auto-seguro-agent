@@ -1,3 +1,9 @@
+"""Recupera evidências do corpus de seguro auto por similaridade semântica.
+
+Os embeddings são gerados via Ollama local; a geração da resposta fica em
+service.resposta.
+"""
+
 from math import sqrt
 from pathlib import Path
 
@@ -64,6 +70,12 @@ def search_by_vector(vetor_pergunta: list[float], documentos_indexados: list[dic
 
 
 def search(pergunta: str, limiar: float = LIMIAR_PADRAO) -> list[dict]:
+  """Retorna evidências com score >= limiar, ordenadas do maior para o menor.
+
+  Lista vazia indica que nenhum documento atingiu o limiar; quem chama deve
+  tratar isso como evidência insuficiente. O limiar depende do modelo de
+  embeddings e deve ser reavaliado se ele mudar.
+  """
   vetor_pergunta = embed_pergunta(pergunta)
 
   return search_by_vector(vetor_pergunta, _obter_documentos_indexados(), limiar)
