@@ -35,6 +35,3 @@ def embed_pergunta(pergunta: str) -> list[float]:
 if __name__ == "__main__":
     vetor = embed_documento(franquia)
     print(len(vetor), vetor[:5])
-
-# print(embed_pergunta("Como funciona a cobertura do seguro?"))
-# print(embed_documento(cobertura))

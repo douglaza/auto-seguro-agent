@@ -1,7 +1,11 @@
 from math import sqrt
 from pathlib import Path
 
-# Aponta para ~/Documentos/auto-seguro-agent/data
+from service.embeddings import embed_documento, embed_pergunta
+# from embeddings import embed_documento, embed_pergunta
+
+LIMIAR_PADRAO = 0.67
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 assistencia = (DATA_DIR / "assistencia.md").read_text(encoding="utf-8")
@@ -11,12 +15,20 @@ sinistro_documentos = (DATA_DIR / "sinistro_documentos.md").read_text(
     encoding="utf-8"
 )
 
+_documentos_indexados: list[dict] | None = None
 
-def embed(texto: str) -> list[float]:
-  # chama o modelo escolhido e devolve o vetor
-  # Provisório: simula um vetor de 3 dimensões até conectar o modelo real
-#   return [float(len(texto)), float(texto.count(" ")), 1.0]
-  return [float(len(texto)), float(texto.count(" "))]
+def _obter_documentos_indexados() -> list[dict]:
+    global _documentos_indexados
+    if _documentos_indexados is None:
+        _documentos_indexados = [
+            {
+                "fonte": fonte,
+                "texto": texto,
+                "vetor": embed_documento(texto),
+            }
+            for fonte, texto in DOCUMENTOS
+        ]
+    return _documentos_indexados
 
 
 def cosine(a: list[float], b: list[float]) -> float:
@@ -33,24 +45,11 @@ def cosine(a: list[float], b: list[float]) -> float:
   return prod_escalar / (norma_a * norma_b)
 
 
-# Os vetores são calculados depois que embed() já foi definida
 DOCUMENTOS = [
     ("assistencia.md", assistencia),
     ("cobertura.md", cobertura),
     ("franquia.md", franquia),
     ("sinistro_documentos.md", sinistro_documentos),
-]
-
-# BASE_VETORES = [
-#     {"fonte": fonte, "texto": texto, "vetor": embed(texto)}
-#     for fonte, texto in DOCUMENTOS
-# ]
-
-BASE_VETORES = [
-    {"fonte": "assistencia.md", "texto": assistencia, "vetor": [0.7, 0.7]},
-    {"fonte": "cobertura.md", "texto": cobertura, "vetor": [0, 1]},
-    {"fonte": "franquia.md", "texto": franquia, "vetor": [1, 0]},
-    {"fonte": "sinistro_documentos.md", "texto": sinistro_documentos, "vetor": [0.6, 0.4]}
 ]
 
 def search_by_vector(vetor_pergunta: list[float], documentos_indexados: list[dict], limiar: float = 0.3) -> list[dict]:
@@ -65,13 +64,21 @@ def search_by_vector(vetor_pergunta: list[float], documentos_indexados: list[dic
   return sorted(resultados, key=lambda x: x["score"], reverse=True)
 
 
-def search(pergunta: str, limiar: float = 0.3) -> list[dict]:
-  vetor_pergunta = embed(pergunta)
+def search(pergunta: str, limiar: float = LIMIAR_PADRAO) -> list[dict]:
+  vetor_pergunta = embed_pergunta(pergunta)
 
-  return search_by_vector(vetor_pergunta, BASE_VETORES, limiar)
+  return search_by_vector(vetor_pergunta, _obter_documentos_indexados(), limiar)
 
 
-
-if __name__ == "__main__":
-  print(search("Como funciona a cobertura do seguro?", limiar=0.2))
-  # print(cosine([1, 0], [0.6, 0.4]))
+# if __name__ == "__main__":
+#     for pergunta in [
+#         "Minha franquia é cobrada em perda total?",
+#         "Guincho está incluído?",
+#         "Quais documentos preciso após uma batida com terceiro?",
+#         "Acessório não declarado está coberto?",
+#         "Vocês cobrem enchente na minha rua?",
+#         "Se o carro der perda total, pago franquia?"
+#     ]:
+#         print(f"  {pergunta}")
+#         for resultado in search(pergunta):
+#             print(f"    {resultado['fonte']}: {resultado['score']:.3f}")

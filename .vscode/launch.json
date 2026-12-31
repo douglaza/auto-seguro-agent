@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: service.resposta",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "service.resposta",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
